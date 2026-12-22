@@ -4,7 +4,7 @@
 
 # ThinkPad T480 Field Guide
 
-A field guide · 2018 
+A field guide · 2018 → floating around in the market
 
 ## The ThinkPad you can't kill.
 
@@ -406,7 +406,23 @@ Intel's fix for Plundervolt was a BIOS update that locks voltage to its default 
 
 **Windows:** press Win+R, type `msinfo32` and read **BIOS Version/Date**. Then apply a small offset in ThrottleStop; if the voltage doesn't change, it's locked.
 
+```powershell
+msinfo32
+```
+
 **Linux:** run `cat /sys/class/dmi/id/bios_version`, then `sudo intel-undervolt apply` and `sudo intel-undervolt read`; if the values don't move, it's locked.
+
+```bash
+cat /sys/class/dmi/id/bios_version
+```
+
+```bash
+sudo intel-undervolt apply
+```
+
+```bash
+sudo intel-undervolt read
+```
 
 #### 2 · Start small
 
@@ -651,6 +667,18 @@ On Linux the offsets are written by a small root daemon at boot. Pick your distr
 #### The other tool: throttled
 
 throttled began as a workaround for throttling on the T480. It also does undervolting. Install it (Arch: `sudo pacman -S throttled`; Debian and Fedora packages are on its releases page, and it's in Gentoo and Alpine too) and put offsets in the `[UNDERVOLT.AC]` and `[UNDERVOLT.BATTERY]` sections of `/etc/throttled.conf`. Only zero or negative mV values are accepted. Watch it live with `sudo throttled --monitor` and read logs with `journalctl -u throttled.service -b`. If you run TLP too, its CPU energy policy settings should be empty when throttled's HWP mode is on.
+
+```bash
+sudo pacman -S throttled
+```
+
+```bash
+sudo throttled --monitor
+```
+
+```bash
+journalctl -u throttled.service -b
+```
 
 Both tools write model-specific registers that were found by reverse engineering, and intel-undervolt's own README warns that this may damage hardware. Neither can get past a locked voltage interface.
 
